@@ -1,14 +1,25 @@
+import java.util.HashMap;
 import java.util.Queue;
 import java.util.LinkedList;
-public class Bookmystayapp{
+class Bookingmystayapp {
     public static void main(String[] args) {
+        HashMap<String, Integer> rooms = new HashMap<>();
+        rooms.put("Standard", 2);
+        rooms.put("Deluxe", 1);
         Queue<String> requests = new LinkedList<>();
         requests.add("Hariharan");
         requests.add("Arun");
         requests.add("Karthik");
-        System.out.println("Processing Booking Requests:");
+        String roomType = "Standard";
         while (!requests.isEmpty()) {
-            System.out.println("Booking processed for: " + requests.remove());
+            String guest = requests.remove();
+            if (rooms.containsKey(roomType) && rooms.get(roomType) > 0) {
+                rooms.put(roomType, rooms.get(roomType) - 1);
+                System.out.println("Room booked for: " + guest);
+            } else {
+                System.out.println("No rooms available for: " + guest);
+            }
         }
+        System.out.println("Remaining Rooms: " + rooms);
     }
 }
