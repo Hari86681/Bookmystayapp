@@ -1,33 +1,19 @@
-abstract class Hotel {
-    abstract void showDetails();
-}
-class Room extends Hotel {
-    String roomType;
-    int price;
-    Room(String roomType, int price) {
-        this.roomType = roomType;
-        this.price = price;
-    }
-    void showDetails() {
-        System.out.println("Room Type: " + roomType);
-        System.out.println("Price: " + price);
-    }
-}
-class Booking extends Room {
-    String customerName;
+import java.util.HashMap;
 
-    Booking(String roomType, int price, String customerName) {
-        super(roomType, price);
-        this.customerName = customerName;
-    }
-    void showDetails() {
-        System.out.println("Customer Name: " + customerName);
-        super.showDetails();
-    }
-}
 public class Bookmystayapp {
     public static void main(String[] args) {
-        Booking b = new Booking("Deluxe", 3000, "Hariharan");
-        b.showDetails();
+        HashMap<String, Integer> rooms = new HashMap<>();
+        rooms.put("Standard", 5);
+        rooms.put("Deluxe", 3);
+        rooms.put("Suite", 2);
+        String roomType = "Deluxe";
+        if (rooms.containsKey(roomType) && rooms.get(roomType) > 0) {
+            System.out.println("Room available: " + roomType);
+            rooms.put(roomType, rooms.get(roomType) - 1);
+        } else {
+            System.out.println("Room not available");
+        }
+        System.out.println("Updated Room Inventory:");
+        System.out.println(rooms);
     }
 }
