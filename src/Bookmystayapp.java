@@ -1,25 +1,73 @@
-import java.util.HashMap;
-import java.util.Queue;
-import java.util.LinkedList;
-class Bookingmystayapp {
-    public static void main(String[] args) {
-        HashMap<String, Integer> rooms = new HashMap<>();
-        rooms.put("Standard", 2);
-        rooms.put("Deluxe", 1);
-        Queue<String> requests = new LinkedList<>();
-        requests.add("Hariharan");
-        requests.add("Arun");
-        requests.add("Karthik");
-        String roomType = "Standard";
-        while (!requests.isEmpty()) {
-            String guest = requests.remove();
-            if (rooms.containsKey(roomType) && rooms.get(roomType) > 0) {
-                rooms.put(roomType, rooms.get(roomType) - 1);
-                System.out.println("Room booked for: " + guest);
-            } else {
-                System.out.println("No rooms available for: " + guest);
+import java.util.*;
+
+public class Main {
+
+    static class Reservation {
+        private String reservationId;
+        private String guestName;
+
+        public Reservation(String reservationId, String guestName) {
+            this.reservationId = reservationId;
+            this.guestName = guestName;
+        }
+
+        public String getReservationId() {
+            return reservationId;
+        }
+
+        public String getGuestName() {
+            return guestName;
+        }
+
+        @Override
+        public String toString() {
+            return "Reservation ID: " + reservationId + ", Guest: " + guestName;
+        }
+    }
+
+    static class BookingHistory {
+        private List<Reservation> reservations = new ArrayList<>();
+
+        public void addReservation(Reservation reservation) {
+            reservations.add(reservation);
+        }
+
+        public List<Reservation> getAllReservations() {
+            return new ArrayList<>(reservations);
+        }
+    }
+
+    static class BookingReportService {
+
+        public void printAllBookings(List<Reservation> reservations) {
+            for (Reservation r : reservations) {
+                System.out.println(r);
             }
         }
-        System.out.println("Remaining Rooms: " + rooms);
+
+        public void printSummary(List<Reservation> reservations) {
+            System.out.println("Total Bookings: " + reservations.size());
+        }
+    }
+
+    public static void main(String[] args) {
+
+        BookingHistory history = new BookingHistory();
+        BookingReportService reportService = new BookingReportService();
+
+        Reservation r1 = new Reservation("R101", "John");
+        Reservation r2 = new Reservation("R102", "Alice");
+        Reservation r3 = new Reservation("R103", "David");
+
+        history.addReservation(r1);
+        history.addReservation(r2);
+        history.addReservation(r3);
+
+        List<Reservation> storedReservations = history.getAllReservations();
+
+        System.out.println("Booking History:");
+        reportService.printAllBookings(storedReservations);
+
+        reportService.printSummary(storedReservations);
     }
 }
